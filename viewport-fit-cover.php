@@ -1,9 +1,9 @@
 <?php
 /**
  * Plugin Name:       Viewport Fit Cover
- * Plugin URI:        https://wordpress.org/plugins/viewport-fit-cover/
+ * Plugin URI:        https://github.com/hginnerup-wordpress/viewport-fit-cover
  * Description:       Adds viewport-fit=cover to the page's existing viewport meta tag, so on a landscape iPhone the page runs under the notch instead of being letterboxed in white. Works with themes and page builders that print a hardcoded viewport tag, such as Oxygen 6.
- * Version:           1.1.0
+ * Version:           1.1.1
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Henrik Nørgaard Ginnerup
@@ -52,6 +52,7 @@ function is_html_response(): bool
 }
 
 add_action('template_redirect', function () {
+  // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- viewport_fit_cover_ is the plugin's slug as prefix.
   if (is_feed() || is_robots() || is_trackback() || !apply_filters('viewport_fit_cover_enabled', true))
     return;
   $done = false;

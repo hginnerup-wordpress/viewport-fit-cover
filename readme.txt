@@ -4,7 +4,7 @@ Tags: viewport, iphone, notch, safe area, oxygen
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -59,6 +59,9 @@ Yes. The tag is rewritten before the page is cached, so the cached page has it t
 No. It runs only for front-end HTML pages.
 
 == Changelog ==
+
+= 1.1.1 =
+* Plugin URI points to the source repository. No change in behaviour.
 
 = 1.1.0 =
 * First public release. Works with any theme that prints a viewport tag, not only Oxygen 6.
