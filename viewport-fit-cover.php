@@ -1,23 +1,30 @@
 <?php
 /**
- * Plugin Name: Oxygen 6 viewport-fit=cover
- * Description: Adds viewport-fit=cover to the page's viewport meta tag, so on a landscape iPhone the page runs under the notch instead of being letterboxed in white. Oxygen 6 hardcodes its viewport tag without a filter; this edits that one tag and never adds a second.
- * Author: Henrik Nørgaard Ginnerup
- * License: GPLv2
- * Version: 1.0.0
- * Requires PHP: 7.4
+ * Plugin Name:       Viewport Fit Cover
+ * Plugin URI:        https://wordpress.org/plugins/viewport-fit-cover/
+ * Description:       Adds viewport-fit=cover to the page's existing viewport meta tag, so on a landscape iPhone the page runs under the notch instead of being letterboxed in white. Works with themes and page builders that print a hardcoded viewport tag, such as Oxygen 6.
+ * Version:           1.1.0
+ * Requires at least: 6.0
+ * Tested up to:      7.1
+ * Requires PHP:      7.4
+ * Author:            Henrik Nørgaard Ginnerup
+ * License:           GPL-2.0-or-later
+ * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
+ * Text Domain:       viewport-fit-cover
  */
 
-namespace Oxygen6ViewportFitCover;
+namespace ViewportFitCover;
 
 defined('ABSPATH') || exit;
 
 /*
- * Oxygen prints `<meta name="viewport" ...>` straight from its themeless template, before wp_head(),
- * so there is no hook to change it. This buffers the front-end page and rewrites the first viewport
- * tag in <head>, whatever its attribute order, quoting or existing values: an existing viewport-fit
- * is replaced, otherwise viewport-fit=cover is appended. Only WordPress core hooks are used, so an
- * Oxygen update cannot break it; if a page has no viewport tag in <head>, the page is left untouched.
+ * Many themes and page builders (Oxygen 6 among them) print `<meta name="viewport" ...>` straight from
+ * their template, before wp_head(), so there is no hook to change it. This buffers the front-end page
+ * and rewrites the first viewport tag in <head>, whatever its attribute order, quoting or existing
+ * values: an existing viewport-fit is replaced, otherwise viewport-fit=cover is appended. Only
+ * WordPress core hooks are used, so a theme or builder update cannot break it; a page without a
+ * viewport tag in <head> is left untouched. Turn it off for a request with:
+ * add_filter('viewport_fit_cover_enabled', '__return_false');
  *
  * With viewport-fit=cover the content must keep clear of the notch itself, e.g. horizontal padding of
  * max(<gutter>, env(safe-area-inset-left), env(safe-area-inset-right)).
@@ -46,7 +53,7 @@ function is_html_response(): bool
 }
 
 add_action('template_redirect', function () {
-  if (is_feed() || is_robots() || is_trackback())
+  if (is_feed() || is_robots() || is_trackback() || !apply_filters('viewport_fit_cover_enabled', true))
     return;
   $done = false;
   ob_start(function ($html) use (&$done) {
