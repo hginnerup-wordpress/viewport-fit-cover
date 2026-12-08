@@ -34,6 +34,10 @@ With `viewport-fit=cover`, backgrounds reach the screen edges, and so does your 
 
 Return false only where you need to, e.g. inside a check for a specific page.
 
+= Development =
+
+Development happens on GitHub: https://github.com/hginnerup-wordpress/viewport-fit-cover. Bug reports and pull requests are welcome.
+
 == Installation ==
 
 1. Install and activate the plugin.
