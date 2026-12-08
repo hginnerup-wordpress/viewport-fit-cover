@@ -5,7 +5,6 @@
  * Description:       Adds viewport-fit=cover to the page's existing viewport meta tag, so on a landscape iPhone the page runs under the notch instead of being letterboxed in white. Works with themes and page builders that print a hardcoded viewport tag, such as Oxygen 6.
  * Version:           1.1.0
  * Requires at least: 6.0
- * Tested up to:      7.1
  * Requires PHP:      7.4
  * Author:            Henrik Nørgaard Ginnerup
  * License:           GPL-2.0-or-later
