@@ -20,6 +20,8 @@ Download the zip of the latest release (or `git archive`) and upload it under Pl
 
 Bug reports and pull requests are welcome. Please run `php -l` with PHP 7.4 or newer and [Plugin Check](https://wordpress.org/plugins/plugin-check/) before opening a pull request.
 
+Releases are made by the repository owner only: publishing a GitHub release (tag = `Version:` = `Stable tag`, plain `2.0.2`) deploys to WordPress.org after the owner approves it. Contributors and agents prepare the version bump by pull request and never create tags or releases.
+
 ## License
 
 GPL-2.0-or-later. See `LICENSE`.
